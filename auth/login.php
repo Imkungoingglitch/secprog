@@ -1,79 +1,144 @@
+
 <?php
-/**
- * IT Helpdesk - Login
- *
- * TODO:
- *  - Form login (email/username + password)
- *  - Verifikasi password dengan password_verify()
- *  - Regenerasi session ID setelah login berhasil
- *  - Proteksi CSRF & batasi percobaan login (brute force)
- */
+// IT Helpdesk - Login Page
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | IT Helpdesk</title>
+    <title>Login | HelpDesk+</title>
 
     <link rel="stylesheet" href="../assets/css/auth.css">
 </head>
 <body>
 
-    <div class="login-container">
+<div class="auth-wrapper">
 
-        <div class="logo">
-            <h1>HelpDesk+</h1>
-            <p>IT Support Made Simple</p>
+    <!-- Left Branding Panel -->
+    <section class="auth-brand">
+
+        <div class="brand-logo">
+            <span class="logo-icon">H</span>
+            <span>HelpDesk+</span>
         </div>
 
-        <h2>Welcome Back!</h2>
-        <p class="subtitle">Sign in to continue to your account.</p>
+        <div class="brand-content">
+            <span class="brand-tag">IT SUPPORT PLATFORM</span>
 
-        <form method="POST">
+            <h1>Dukungan yang tepat.<br>
+                Kerja lebih lancar.</h1>
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    autocomplete="email"
-                    required
-                >
+            <p>
+                Dapatkan bantuan IT dengan mudah melalui
+                satu platform yang cepat dan terorganisir.
+            </p>
+
+            <div class="brand-features">
+                <div class="feature-item">
+                    <span>✓</span>
+                    <div>
+                        <strong>Laporan Terorganisir</strong>
+                        <small>Pantau semua permintaan IT kamu.</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span>✓</span>
+                    <div>
+                        <strong>Penanganan Lebih Cepat</strong>
+                        <small>Tim IT siap membantu permasalahanmu.</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span>✓</span>
+                    <div>
+                        <strong>Pantau Status Tiket</strong>
+                        <small>Ketahui perkembangan laporanmu.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            © 2026 HelpDesk+. All rights reserved.
+        </div>
+
+    </section>
+
+    <!-- Right Login Panel -->
+    <section class="auth-form-section">
+
+        <div class="auth-form-container">
+
+            <div class="form-heading">
+                <span class="welcome-icon">✦</span>
+
+                <h2>Selamat datang kembali!</h2>
+
+                <p>
+                    Masuk ke akun kamu untuk melanjutkan.
+                </p>
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                >
+            <form method="POST" action="login.php">
+
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nama@email.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <div class="password-label">
+                        <label for="password">Password</label>
+
+                        <a href="forgot-password.php">
+                            Lupa password?
+                        </a>
+                    </div>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Masuk ke Akun
+                </button>
+
+            </form>
+
+            <div class="register-text">
+                Belum punya akun?
+                <a href="register.php">Daftar sekarang</a>
             </div>
 
-            <a href="forgot-password.php" class="forgot-password">
-                Forgot Password?
-            </a>
+            <div class="form-security">
+                <span>🔒</span>
+                Koneksi dan informasi akun kamu dilindungi.
+            </div>
 
-            <button type="submit" class="login-button">
-                Sign In
-            </button>
+        </div>
 
-        </form>
+    </section>
 
-        <p class="register-text">
-            Don't have an account?
-            <a href="register.php">Register</a>
-        </p>
-
-    </div>
+</div>
 
 </body>
 </html>
